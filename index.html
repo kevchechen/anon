@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#17121f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09080e">
+    <meta name="description" content="ANON — пространство анонимных мыслей, историй и признаний.">
+
+    <title>ANON — твой голос без имени</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ШАПКА -->
+    <header class="topbar">
+        <div class="brand">ANON<span>.</span></div>
+
+        <div class="top-actions">
+            <button type="button" onclick="showScreen('notifications')">
+                ♡
+            </button>
+            <button type="button" onclick="showScreen('profile')">
+                ◉
+            </button>
+        </div>
+    </header>
+
+
+    <!-- ГЛАВНАЯ -->
+    <main id="home" class="screen active">
+
+        <section class="welcome">
+            <div class="welcome-label">ТВОЁ ПРОСТРАНСТВО</div>
+
+            <h1>Говори свободно.</h1>
+
+            <p>
+                Здесь неважно, кто ты.
+                Важно только то, что ты хочешь сказать.
+            </p>
+        </section>
+
+
+        <!-- СОЗДАНИЕ ПОСТА -->
+        <section class="composer">
+
+            <div class="composer-title">
+                <div class="post-avatar">A</div>
+
+                <div>
+                    <strong>Поделись мыслью</strong>
+                    <p>Твоя публикация будет анонимной</p>
+                </div>
+            </div>
+
+            <textarea
+                id="postText"
+                maxlength="3000"
+                placeholder="О чём ты сейчас думаешь?"
+            ></textarea>
+
+            <div class="composer-bottom">
+                <span>До 3000 символов</span>
+
+                <button
+                    class="primary-btn"
+                    type="button"
+                    onclick="addPost()"
+                >
+                    Опубликовать
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- КАТЕГОРИИ -->
+        <div class="filters">
+
+            <button class="filter active" data-category="Все">
+                Все
+            </button>
+
+            <button class="filter" data-category="Истории">
+                Истории
+            </button>
+
+            <button class="filter" data-category="Признания">
+                Признания
+            </button>
+
+            <button class="filter" data-category="Мысли">
+                Мысли
+            </button>
+
+        </div>
+
+
+        <!-- ЛЕНТА -->
+        <div class="feed-heading">
+            <h2>Лента</h2>
+
+            <select id="sortSelect">
+                <option value="new">Новые</option>
+                <option value="popular">Популярные</option>
+            </select>
+        </div>
+
+        <div id="feed"></div>
+
+    </main>
+
+
+    <!-- ПОИСК -->
+    <main id="explore" class="screen">
+
+        <h2>Исследовать</h2>
+
+        <p class="screen-description">
+            Найди мысли, которые тебе близки.
+        </p>
+
+        <div class="search-box">
+            <input
+                id="searchInput"
+                type="search"
+                placeholder="Поиск публикаций..."
+            >
+        </div>
+
+        <div id="searchFeed"></div>
+
+    </main>
+
+
+    <!-- СОЗДАНИЕ -->
+    <main id="create" class="screen">
+
+        <h2>Новая публикация</h2>
+
+        <p class="screen-description">
+            Иногда достаточно просто высказаться.
+        </p>
+
+        <section class="composer">
+
+            <textarea
+                id="newPostText"
+                maxlength="3000"
+                placeholder="Напиши то, что давно хотел сказать..."
+            ></textarea>
+
+            <div class="composer-bottom">
+                <span>Анонимная публикация</span>
+
+                <button
+                    class="primary-btn"
+                    type="button"
+                    onclick="addPostFromPage()"
+                >
+                    Опубликовать
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- СОХРАНЁННОЕ -->
+    <main id="saved" class="screen">
+
+        <h2>Сохранённое</h2>
+
+        <p class="screen-description">
+            Публикации, к которым ты хочешь вернуться.
+        </p>
+
+        <div id="savedFeed"></div>
+
+    </main>
+
+
+    <!-- УВЕДОМЛЕНИЯ -->
+    <main id="notifications" class="screen">
+
+        <h2>Уведомления</h2>
+
+        <p class="screen-description">
+            Здесь будут отображаться события приложения.
+        </p>
+
+    </main>
+
+
+    <!-- ПРОФИЛЬ -->
+    <main id="profile" class="screen">
+
+        <h2>Мой профиль</h2>
+
+        <section class="profile-card">
+
+            <div class="avatar">A</div>
+
+            <h3>Анонимный пользователь</h3>
+
+            <p>Твоя личность остаётся скрытой</p>
+
+            <div class="profile-stats">
+                <div>
+                    <strong id="postCount">0</strong>
+                    <span>Публикаций</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="profile-info">
+            <h3>О ANON</h3>
+            <p>
+                ANON — место, где каждый может поделиться
+                мыслями, историями и переживаниями.
+            </p>
+        </div>
+
+    </main>
+
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+    <nav class="bottom-nav">
+
+        <button
+            class="active"
+            type="button"
+            onclick="showScreen('home', this)"
+        >
+            <span>⌂</span>
+            Главная
+        </button>
+
+        <button
+            type="button"
+            onclick="showScreen('explore', this)"
+        >
+            <span>⌕</span>
+            Поиск
+        </button>
+
+        <button
+            type="button"
+            onclick="showScreen('create', this)"
+        >
+            <span>＋</span>
+            Создать
+        </button>
+
+        <button
+            type="button"
+            onclick="showScreen('saved', this)"
+        >
+            <span>☆</span>
+            Сохранено
+        </button>
+
+        <button
+            type="button"
+            onclick="showScreen('profile', this)"
+        >
+            <span>◉</span>
+            Профиль
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- Firebase configuration -->
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyBrlsvDpYv2N-eYJw6GKfsQgDJxJ0pBU7I",
+    authDomain: "anon-777.firebaseapp.com",
+    projectId: "anon-777",
+    storageBucket: "anon-777.firebasestorage.app",
+    messagingSenderId: "918408597565",
+    appId: "1:918408597:web:3e33b3e4e0077de371da54"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+window.anonAuth = firebase.auth();
+window.anonDb = firebase.firestore();
+</script>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
